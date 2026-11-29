@@ -2862,6 +2862,7 @@
                   "invoices": [
                     {
                       "ksefNumber": "1111111111-20260612-6310EC800000-DA",
+                      "collectiveIdentifierNumber": "8631941578-IZ202607-323B52184000-CD",
                       "payment": {
                         "amount": 100,
                         "currency": "PLN"
@@ -2871,6 +2872,7 @@
                     },
                     {
                       "ksefNumber": "1111111111-20260612-62EAFD400000-B3",
+                      "collectiveIdentifierNumber": "8631941578-IZ202607-323B52184000-CD",
                       "payment": {
                         "amount": 45,
                         "currency": "PLN"
@@ -6971,6 +6973,7 @@
                 "example": {
                   "ordinalNumber": 2,
                   "referenceNumber": "20250626-EE-2F20AD2000-242386DF86-52",
+                  "invoiceHash": "mkht+3m5trnfxlTYhq3QFn74LkEO69MFNlsMAkCDSPA=",
                   "invoicingDate": "2025-07-11T12:23:56.0154302+00:00",
                   "status": {
                     "code": 440,
@@ -9056,7 +9059,7 @@
                 "example": {
                   "peppolProviders": [
                     {
-                      "id": "P123456789",
+                      "id": "PPL123456",
                       "name": "Dostawca usług Peppol",
                       "dateCreated": "2025-07-11T12:23:56.0154302+00:00"
                     }
@@ -9448,7 +9451,12 @@
                   "Kod 100 | Uwierzytelnianie w toku": {
                     "value": {
                       "startDate": "2025-05-14T13:23:39+00:00",
-                      "authenticationMethod": "Token",
+                      "authenticationMethod": "QualifiedSeal",
+                      "authenticationMethodInfo": {
+                        "category": "XadesSignature",
+                        "code": "xades.qualified-seal",
+                        "displayName": "Pieczęć kwalifikowana"
+                      },
                       "status": {
                         "code": 100,
                         "description": "Uwierzytelnianie w toku"
@@ -9458,7 +9466,12 @@
                   "Kod 200 | Uwierzytelnianie zakończone sukcesem": {
                     "value": {
                       "startDate": "2025-05-14T13:23:39+00:00",
-                      "authenticationMethod": "Token",
+                      "authenticationMethod": "QualifiedSeal",
+                      "authenticationMethodInfo": {
+                        "category": "XadesSignature",
+                        "code": "xades.qualified-seal",
+                        "displayName": "Pieczęć kwalifikowana"
+                      },
                       "status": {
                         "code": 200,
                         "description": "Uwierzytelnianie zakończone sukcesem"
@@ -9468,7 +9481,12 @@
                   "Kod 460 | Uwierzytelnianie zakończone niepowodzeniem | Nieważny certyfikat": {
                     "value": {
                       "startDate": "2025-05-14T13:23:39+00:00",
-                      "authenticationMethod": "Token",
+                      "authenticationMethod": "QualifiedSeal",
+                      "authenticationMethodInfo": {
+                        "category": "XadesSignature",
+                        "code": "xades.qualified-seal",
+                        "displayName": "Pieczęć kwalifikowana"
+                      },
                       "status": {
                         "code": 460,
                         "description": "Uwierzytelnianie zakończone niepowodzeniem",
@@ -9481,7 +9499,12 @@
                   "Kod 460 | Uwierzytelnianie zakończone niepowodzeniem | Błąd weryfikacji łańcucha certyfikatów": {
                     "value": {
                       "startDate": "2025-05-14T13:23:39+00:00",
-                      "authenticationMethod": "Token",
+                      "authenticationMethod": "QualifiedSeal",
+                      "authenticationMethodInfo": {
+                        "category": "XadesSignature",
+                        "code": "xades.qualified-seal",
+                        "displayName": "Pieczęć kwalifikowana"
+                      },
                       "status": {
                         "code": 460,
                         "description": "Uwierzytelnianie zakończone niepowodzeniem",
@@ -9494,7 +9517,12 @@
                   "Kod 460 | Uwierzytelnianie zakończone niepowodzeniem | Niezaufany łańcuch certyfikatów": {
                     "value": {
                       "startDate": "2025-05-14T13:23:39+00:00",
-                      "authenticationMethod": "Token",
+                      "authenticationMethod": "QualifiedSeal",
+                      "authenticationMethodInfo": {
+                        "category": "XadesSignature",
+                        "code": "xades.qualified-seal",
+                        "displayName": "Pieczęć kwalifikowana"
+                      },
                       "status": {
                         "code": 460,
                         "description": "Uwierzytelnianie zakończone niepowodzeniem",
@@ -9507,7 +9535,12 @@
                   "Kod 460 | Uwierzytelnianie zakończone niepowodzeniem | Certyfikat odwołany": {
                     "value": {
                       "startDate": "2025-05-14T13:23:39+00:00",
-                      "authenticationMethod": "Token",
+                      "authenticationMethod": "QualifiedSeal",
+                      "authenticationMethodInfo": {
+                        "category": "XadesSignature",
+                        "code": "xades.qualified-seal",
+                        "displayName": "Pieczęć kwalifikowana"
+                      },
                       "status": {
                         "code": 460,
                         "description": "Uwierzytelnianie zakończone niepowodzeniem",
@@ -9520,7 +9553,12 @@
                   "Kod 460 | Uwierzytelnianie zakończone niepowodzeniem | Niepoprawny certyfikat": {
                     "value": {
                       "startDate": "2025-05-14T13:23:39+00:00",
-                      "authenticationMethod": "Token",
+                      "authenticationMethod": "QualifiedSeal",
+                      "authenticationMethodInfo": {
+                        "category": "XadesSignature",
+                        "code": "xades.qualified-seal",
+                        "displayName": "Pieczęć kwalifikowana"
+                      },
                       "status": {
                         "code": 460,
                         "description": "Uwierzytelnianie zakończone niepowodzeniem",
@@ -9533,7 +9571,12 @@
                   "Kod 500 | Nieznany błąd": {
                     "value": {
                       "startDate": "2025-05-14T13:23:39+00:00",
-                      "authenticationMethod": "Token",
+                      "authenticationMethod": "QualifiedSeal",
+                      "authenticationMethodInfo": {
+                        "category": "XadesSignature",
+                        "code": "xades.qualified-seal",
+                        "displayName": "Pieczęć kwalifikowana"
+                      },
                       "status": {
                         "code": 500,
                         "description": "Nieznany błąd ({statusCode})"
@@ -9853,6 +9896,15 @@
                   "Kod 500 | Nieznany błąd": {
                     "value": {
                       "startDate": "2025-10-11T12:23:56.0154302+00:00",
+                      "authenticationMethodInfo": {
+                        "category": {
+                          "code": "XadesSignature",
+                          "rawCode": "XadesSignature",
+                          "displayName": "Podpis XAdES"
+                        },
+                        "code": "xades.qualified-seal",
+                        "displayName": "Pieczęć kwalifikowana"
+                      },
                       "status": {
                         "code": 500,
                         "description": "Nieznany błąd ({statusCode})"
@@ -12068,7 +12120,7 @@
                 ]
               },
               "example": {
-                "vatUeIdentifier": "DE123456789012",
+                "vatUeIdentifier": "DE123456789",
                 "permissionTypes": [
                   "VatUeManage",
                   "Introspection"
@@ -12100,7 +12152,7 @@
                         "type": "Pesel",
                         "value": "15062788702"
                       },
-                      "vatUeIdentifier": "DE123456789012",
+                      "vatUeIdentifier": "DE123456789",
                       "euEntityName": "Podmiot unijny",
                       "authorizedFingerprintIdentifier": "CEB3643BAC2C111ADDE971BDA5A80163441867D65389FC0BC0DFF8B4C1CD4E59",
                       "permissionScope": "VatUeManage",
