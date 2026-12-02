@@ -1,5 +1,15 @@
 ## Zmiany w API 2.0
 
+### Wersja 2.11.0
+
+| Środowisko | Data wdrożenia | Dostępność endpointów tokenów `rev2` |
+| ---------- | -------------: | -----------------------------------: |
+| **TEST** | 02.12.2026 | 02.12.2026 |
+| **DEMO** | 08.12.2026 | 30.12.2026 |
+| **PROD** | 10.12.2026 | 01.01.2027 |
+
+Ze względu na obowiązujące rozporządzenie możliwość ograniczenia użycia certyfikatu KSeF do jednego kontekstu zostanie udostępniona na środowiskach DEMO i PROD od **1 stycznia 2027 r.**, w terminie późniejszym niż pozostałe funkcjonalności wersji 2.11.0.
+
 - **Certyfikaty KSeF**
   - **Złożenie wniosku o wydanie certyfikatu (POST `/certificates/enrollments`)**   
     Dodano możliwość ograniczenia użycia certyfikatu do jednego kontekstu (`Nip`, `InternalId` lub `PeppolId`). Dodano kody błędów:
