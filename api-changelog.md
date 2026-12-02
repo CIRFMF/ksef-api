@@ -10,6 +10,13 @@
   - **Pobranie listy metadanych certyfikatów (POST `/certificates/query`)**: dodano filtrowanie według kontekstu oraz informację o ograniczeniu użycia certyfikatu w metadanych odpowiedzi.
   - **Pobranie danych do wniosku certyfikacyjnego (GET `/certificates/enrollments/data`)**: dodano kod błędu `25012` ("Brak możliwości pobrania danych do CSR dla nieuprawnionego kontekstu").
 
+
+- **Identyfikatory wewnętrzne**  
+  Dodano operacje zarządzania identyfikatorami wewnętrznymi w kontekście NIP:
+    - tworzenie identyfikatora (POST `/internal-ids`),
+    - aktualizacja nazwy jednostki (POST `/internal-ids/{internalId}`),
+    - pobranie listy identyfikatorów z możliwością filtrowania według identyfikatora i nazwy jednostki (POST `/internal-ids/query`).
+
 ### Wersja 2.10.1
 
 | Środowisko | Data wdrożenia | Dostępność endpointów tokenów `rev2` |

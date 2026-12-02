@@ -2515,6 +2515,379 @@
         }
       }
     },
+    "/internal-ids": {
+      "post": {
+        "tags": [
+          "Identyfikatory wewnętrzne"
+        ],
+        "summary": "Tworzenie identyfikatora wewnętrznego",
+        "description": "Metoda pozwala na utworzenie identyfikatora wewnętrznego dla kontekstu NIP.\n\n**Headers:**\n\n`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).\n\n**Wymagane jedno z uprawnień**: `Owner`, `SubunitManage`.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateInternalIdRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "X-System-Warning": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemWarning"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "| ExceptionCode       | ExceptionDescription                                                              | Details                                                                                                    |\n|---------------------|-----------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|\n| 27001               | Identyfikator wewnętrzny już istnieje.                                            | Identyfikator wewnętrzny o numerze {internalId} już istnieje.                                              |\n| 27002               | Numer NIP z identyfikatora wewnętrznego nie zgadza się z numerem NIP z kontekstu. | Numer NIP z identyfikatora wewnętrznego {internalId} nie zgadza się z numerem NIP {nip} z kontekstu.       |\n| 21405 | Błąd walidacji danych wejściowych. | {treść błędu z walidatora} |",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestProblemDetails"
+                }
+              }
+            },
+            "x-summary": "Bad Request"
+          },
+          "429": {
+            "description": "| | req / s | req / min | req / h | grupa |\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 10 | 30 | 120 | other |\n",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetryAfter"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsProblemDetails"
+                }
+              }
+            },
+            "x-summary": "Too Many Requests"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ],
+        "x-rate-limits": {
+          "perSecond": 10,
+          "perMinute": 30,
+          "perHour": 120
+        },
+        "x-required-permissions": [
+          "Owner",
+          "SubunitManage"
+        ]
+      }
+    },
+    "/internal-ids/{internalId}": {
+      "post": {
+        "tags": [
+          "Identyfikatory wewnętrzne"
+        ],
+        "summary": "Aktualizacja identyfikatora wewnętrznego",
+        "description": "Metoda pozwala na zaktualizowanie nazwy jednostki identyfikatora wewnętrznego\n\n**Headers:**\n\n`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).\n\n**Wymagane jedno z uprawnień**: `Owner`, `SubunitManage`.",
+        "parameters": [
+          {
+            "name": "internalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "name"
+                ],
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateInternalIdRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "X-System-Warning": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemWarning"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "| ExceptionCode       | ExceptionDescription                            | Details                                                                |\n|---------------------|-------------------------------------------------|------------------------------------------------------------------------|\n| 27003               | Identyfikator wewnętrzny nie został znaleziony. | Identyfikator wewnętrzny o numerze {internalId} nie został znaleziony. |\n| 21405 | Błąd walidacji danych wejściowych. | {treść błędu z walidatora} |",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestProblemDetails"
+                }
+              }
+            },
+            "x-summary": "Bad Request"
+          },
+          "429": {
+            "description": "| | req / s | req / min | req / h | grupa |\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 10 | 30 | 120 | other |\n",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetryAfter"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsProblemDetails"
+                }
+              }
+            },
+            "x-summary": "Too Many Requests"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ],
+        "x-rate-limits": {
+          "perSecond": 10,
+          "perMinute": 30,
+          "perHour": 120
+        },
+        "x-required-permissions": [
+          "Owner",
+          "SubunitManage"
+        ]
+      }
+    },
+    "/internal-ids/query": {
+      "post": {
+        "tags": [
+          "Identyfikatory wewnętrzne"
+        ],
+        "summary": "Pobranie listy identyfikatorów wewnętrznych",
+        "description": " Metoda pozwala na odczytanie listy identyfikatorów wewnętrznych zdefiniowanych dla kontekstu NIP.\n\n Odpowiedź może być filtrowana na podstawie następujących parametrów:\n - **id** – wartość identyfikatora\n - **name** – nazwa jednostki wewnętrznej\n\n#### Stronicowanie wyników\nZapytanie zwraca **jedną stronę wyników** o rozmiarze określonym w parametrze pageSize.\n- Jeżeli dostępna jest kolejna strona wyników, w odpowiedzi pojawi się **`continuationToken`**.\n- Aby pobrać kolejną stronę, należy ponownie wywołać zapytanie, przekazując otrzymany **`continuationToken`** w nagłówku **`x-continuation-token`**.\n\n**Headers:**\n\n`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).\n\n**Sortowanie:**\n\n- id (Asc)\n\n\n\n**Wymagane jedno z uprawnień**: `Owner`, `SubunitManage`.",
+        "parameters": [
+          {
+            "name": "x-continuation-token",
+            "in": "header",
+            "description": "Token służący do pobrania kolejnej strony wyników.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Rozmiar strony wyników.",
+            "schema": {
+              "maximum": 100,
+              "minimum": 10,
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/QueryInternalIdsRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "X-System-Warning": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemWarning"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryInternalIdsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "| ExceptionCode | ExceptionDescription | Details |\n|-|-|-|\n| 21405 | Błąd walidacji danych wejściowych. | {treść błędu z walidatora} |",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestProblemDetails"
+                }
+              }
+            },
+            "x-summary": "Bad Request"
+          },
+          "429": {
+            "description": "| | req / s | req / min | req / h | grupa |\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 10 | 30 | 120 | other |\n",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetryAfter"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsProblemDetails"
+                }
+              }
+            },
+            "x-summary": "Too Many Requests"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ],
+        "x-rate-limits": {
+          "perSecond": 10,
+          "perMinute": 30,
+          "perHour": 120
+        },
+        "x-sort": [
+          {
+            "field": "id",
+            "direction": "Asc"
+          }
+        ],
+        "x-required-permissions": [
+          "Owner",
+          "SubunitManage"
+        ]
+      }
+    },
     "/collective-identifiers": {
       "post": {
         "tags": [
@@ -14056,6 +14429,26 @@
         ],
         "type": "string"
       },
+      "CreateInternalIdRequest": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^[1-9]((\\d[1-9])|([1-9]\\d))\\d{7}-\\d{5}$",
+            "type": "string",
+            "description": "Identyfikator wewnętrzny."
+          },
+          "name": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string",
+            "description": "Nazwa jednostki."
+          }
+        }
+      },
       "CurrencyCode": {
         "enum": [
           "AED",
@@ -16467,11 +16860,30 @@
         }
       },
       "InternalId": {
-        "maxLength": 16,
-        "minLength": 16,
-        "pattern": "^[1-9]((\\d[1-9])|([1-9]\\d))\\d{7}-\\d{5}$",
+        "required": [
+          "dateCreated",
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
         "type": "string",
-        "description": "Identyfikator wewnętrzny, składający się z numeru NIP i 5 cyfr."
+            "description": "Wartość identyfikatora."
+      },
+          "name": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string",
+            "description": "Nazwa."
+          },
+          "dateCreated": {
+            "type": "string",
+            "description": "Data utworzenia identyfikatora w systemie.",
+            "format": "date-time"
+          }
+        },
+        "description": "Identyfikator wewnętrzny."
       },
       "InvoiceExportRequest": {
         "required": [
@@ -19105,6 +19517,41 @@
           }
         }
       },
+      "QueryInternalIdsRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identyfikator wewnętrzny.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Nazwa jednostki.",
+            "nullable": true
+          }
+        }
+      },
+      "QueryInternalIdsResponse": {
+        "required": [
+          "continuationToken",
+          "internalIds"
+        ],
+        "type": "object",
+        "properties": {
+          "internalIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InternalId"
+            },
+            "description": "Lista identyfikatorów wewnętrznych."
+          },
+          "continuationToken": {
+            "type": "string",
+            "description": "Token służący do pobrania kolejnej strony wyników. Jeśli jest pusty, to nie ma kolejnych stron."
+          }
+        }
+      },
       "QueryInvoicesMetadataResponse": {
         "required": [
           "hasMore",
@@ -21515,6 +21962,20 @@
           }
         }
       },
+      "UpdateInternalIdRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string",
+            "description": "Nazwa."
+          }
+        }
+      },
       "UpoPageResponse": {
         "required": [
           "downloadUrl",
@@ -21582,6 +22043,9 @@
     {
       "name": "Dane testowe",
       "description": "API służy do tworzenia i zarządzania danymi testowymi, takimi jak podmioty, osoby fizyczne oraz uprawnienia. Możliwe do utworzenia podmioty to: organ egzekucyjny, grupa VAT oraz jednostki samorządu terytorialnego. W przypadku osób fizycznych można określić, czy dana osoba jest komornikiem. Funkcjonalność nadawania i odbierania uprawnień ma na celu odwzorowanie działania formularza ZAW-FA w środowisku testowym.\n\nWięcej informacji:\n- [Scenariusze testowe](https://github.com/CIRFMF/ksef-api/blob/main/dane-testowe-scenariusze.md)"
+    },
+    {
+      "name": "Identyfikatory wewnętrzne"
     },
     {
       "name": "Identyfikatory zbiorcze"
@@ -21688,6 +22152,12 @@
       "name": "Usługi Peppol",
       "tags": [
         "Usługi Peppol"
+      ]
+    },
+    {
+      "name": "Identyfikatory wewnętrzne",
+      "tags": [
+        "Identyfikatory wewnętrzne"
       ]
     },
     {
