@@ -2,7 +2,7 @@
 
 ### Wersja 2.11.0
 
-| Środowisko | Data wdrożenia | Dostępność endpointów tokenów `rev2` |
+| Środowisko | Data wdrożenia | Dostępność ograniczenia użycia certyfikatów KSeF do jednego kontekstu |
 | ---------- | -------------: | -----------------------------------: |
 | **TEST** | 02.12.2026 | 02.12.2026 |
 | **DEMO** | 08.12.2026 | 30.12.2026 |
@@ -17,8 +17,10 @@ Ze względu na obowiązujące rozporządzenie możliwość ograniczenia użycia 
       - `25014` – Brak możliwości wnioskowania o wskazany typ certyfikatu.
       - `25015` – Brak możliwości złożenia wniosku certyfikacyjnego dla podanego typu kontekstu.
       - `25016` – Nieprawidłowy format identyfikatora kontekstu w CSR.
-  - **Pobranie listy metadanych certyfikatów (POST `/certificates/query`)**: dodano filtrowanie według kontekstu oraz informację o ograniczeniu użycia certyfikatu w metadanych odpowiedzi.
-  - **Pobranie danych do wniosku certyfikacyjnego (GET `/certificates/enrollments/data`)**: dodano kod błędu `25012` ("Brak możliwości pobrania danych do CSR dla nieuprawnionego kontekstu").
+  - **Pobranie listy metadanych certyfikatów (POST `/certificates/query`)**  
+    Dodano filtrowanie według kontekstu oraz informację o ograniczeniu użycia certyfikatu w metadanych odpowiedzi.
+  - **Pobranie danych do wniosku certyfikacyjnego (GET `/certificates/enrollments/data`)**   
+    Dodano kod błędu `25012` ("Brak możliwości pobrania danych do CSR dla nieuprawnionego kontekstu").
 
 - **Identyfikatory wewnętrzne**  
   Dodano operacje zarządzania identyfikatorami wewnętrznymi w kontekście NIP:
@@ -27,13 +29,13 @@ Ze względu na obowiązujące rozporządzenie możliwość ograniczenia użycia 
     - pobranie listy identyfikatorów z możliwością filtrowania według identyfikatora i nazwy jednostki (POST `/internal-ids/query`).
 
 - **Uwierzytelnianie**  
-  Umożliwiono bezpośrednie uwierzytelnianie pieczęcią do własnego `InternalId`, bez wcześniejszego nadawania sobie uprawnień administratora. NIP z pieczęci musi być zgodny z NIP-em, do którego należy InternalId.
+  Umożliwiono bezpośrednie uwierzytelnianie pieczęcią do własnego `InternalId`, bez konieczności wcześniejszego nadania podmiotowi uprawnień administratora. NIP z pieczęci musi być zgodny z NIP-em, do którego należy `InternalId`.
 
 - **Tokeny KSeF**  
   Dodano operację pobrania danych o limicie tokenów (GET `/tokens/limits`), zwracającą limit w bieżącym kontekście oraz liczbę tokenów, które można jeszcze wygenerować.
 
 - **OpenAPI**   
-  Aktualizacje przykładów.
+  Aktualizacja przykładów.
 
 ### Wersja 2.10.1
 
