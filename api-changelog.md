@@ -16,6 +16,9 @@
     - aktualizacja nazwy jednostki (POST `/internal-ids/{internalId}`),
     - pobranie listy identyfikatorów z możliwością filtrowania według identyfikatora i nazwy jednostki (POST `/internal-ids/query`).
 
+- **Tokeny KSeF**  
+  Dodano operację pobrania danych o limicie tokenów (GET `/tokens/limits`), zwracającą limit w bieżącym kontekście oraz liczbę tokenów, które można jeszcze wygenerować.
+
 - **OpenAPI**   
   Aktualizacje przykładów.
 

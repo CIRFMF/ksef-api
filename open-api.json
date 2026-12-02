@@ -8780,6 +8780,111 @@
         ]
       }
     },
+    "/tokens/limits": {
+      "get": {
+        "tags": [
+          "Tokeny KSeF"
+        ],
+        "summary": "Pobranie danych o limicie tokenów",
+        "description": "Zwraca informacje o limicie tokenów w bieżącym kontekście oraz liczbę tokenów, które można jeszcze wygenerować.\n            \nDo limitu wliczają się tokeny w statusach `Active`, `NotYetActive`, `Pending` i `AwaitingApproval`.\n\n**Headers:**\n\n`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).\n\n**Wymagane jedno z uprawnień**: `CredentialsManage`, `CredentialsRead`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "X-System-Warning": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemWarning"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenLimitsResponse"
+                },
+                "example": {
+                  "remaining": 88,
+                  "limit": 100
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "| ExceptionCode | ExceptionDescription | Details |\n|-|-|-|\n| 21405 | Błąd walidacji danych wejściowych. | {treść błędu z walidatora} |",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestProblemDetails"
+                }
+              }
+            },
+            "x-summary": "Bad Request"
+          },
+          "429": {
+            "description": "| | req / s | req / min | req / h | grupa |\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 10 | 30 | 120 | other |\n",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetryAfter"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsResponse"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsProblemDetails"
+                }
+              }
+            },
+            "x-summary": "Too Many Requests"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ],
+        "x-rate-limits": {
+          "perSecond": 10,
+          "perMinute": 30,
+          "perHour": 120
+        },
+        "x-required-permissions": [
+          "CredentialsManage",
+          "CredentialsRead"
+        ]
+      }
+    },
     "/tokens/{referenceNumber}": {
       "get": {
         "tags": [
@@ -21545,6 +21650,26 @@
             "format": "date-time"
           }
         }
+      },
+      "TokenLimitsResponse": {
+        "required": [
+          "limit",
+          "remaining"
+        ],
+        "type": "object",
+        "properties": {
+          "remaining": {
+            "type": "integer",
+            "description": "Liczba tokenów, które można jeszcze wygenerować w kontekście.",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maksymalna liczba tokenów w kontekście.",
+            "format": "int32"
+          }
+        },
+        "description": "Informacje o limicie tokenów KSeF w bieżącym kontekście."
       },
       "TokenPermissionCodeRev2": {
         "enum": [
