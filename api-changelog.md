@@ -16,6 +16,9 @@
     - aktualizacja nazwy jednostki (POST `/internal-ids/{internalId}`),
     - pobranie listy identyfikatorów z możliwością filtrowania według identyfikatora i nazwy jednostki (POST `/internal-ids/query`).
 
+- **Uwierzytelnianie**  
+  Umożliwiono bezpośrednie uwierzytelnianie pieczęcią do własnego `InternalId`, bez wcześniejszego nadawania sobie uprawnień administratora. NIP z pieczęci musi być zgodny z NIP-em, do którego należy InternalId.
+
 - **Tokeny KSeF**  
   Dodano operację pobrania danych o limicie tokenów (GET `/tokens/limits`), zwracającą limit w bieżącym kontekście oraz liczbę tokenów, które można jeszcze wygenerować.
 
