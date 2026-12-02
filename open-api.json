@@ -655,6 +655,28 @@
         ],
         "summary": "Pobranie danych do wniosku certyfikacyjnego",
         "description": "Zwraca dane wymagane do przygotowania wniosku certyfikacyjnego PKCS#10.\n\nDane te są zwracane na podstawie certyfikatu użytego w procesie uwierzytelnienia i identyfikują podmiot, który składa wniosek o certyfikat.\n\n\n> Więcej informacji:\n> - [Pobranie danych do wniosku certyfikacyjnego](https://github.com/CIRFMF/ksef-api/blob/main/certyfikaty-KSeF.md#2-pobranie-danych-do-wniosku-certyfikacyjnego)\n> - [Przygotowanie wniosku](https://github.com/CIRFMF/ksef-api/blob/main/certyfikaty-KSeF.md#3-przygotowanie-csr-certificate-signing-request)\n\n**Headers:**\n\n`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).",
+        "parameters": [
+          {
+            "name": "contextIdentifierType",
+            "in": "query",
+            "description": "Typ identyfikatora kontekstu.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/CertificateContextIdentifierType"
+                }
+              ]
+            }
+          },
+          {
+            "name": "contextIdentifierValue",
+            "in": "query",
+            "description": "Wartość identyfikatora kontekstu.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -682,7 +704,7 @@
             }
           },
           "400": {
-            "description": "| ExceptionCode       | ExceptionDescription                                                                      | Details |\n|---------------------|-------------------------------------------------------------------------------------------|---------|\n| 25001               | Brak możliwości pobrania danych do CSR dla wykorzystanego sposobu uwierzytelnienia.       |         |",
+            "description": "| ExceptionCode       | ExceptionDescription                                                                          | Details |\n|---------------------|-----------------------------------------------------------------------------------------------|---------|\n| 25001               | Brak możliwości pobrania danych do CSR dla wykorzystanego sposobu uwierzytelnienia.           |         |\n| 25012               | Brak możliwości pobrania danych do CSR dla nieuprawnionego kontekstu.                         |         |\n| 21405 | Błąd walidacji danych wejściowych. | {treść błędu z walidatora} |",
             "content": {
               "application/json": {
                 "schema": {
@@ -759,7 +781,7 @@
           "Certyfikaty"
         ],
         "summary": "Wysyłka wniosku certyfikacyjnego",
-        "description": "Przyjmuje wniosek certyfikacyjny i rozpoczyna jego przetwarzanie.\n\nDozwolone typy kluczy prywatnych:\n- RSA (OID: 1.2.840.113549.1.1.1), długość klucza równa 2048 bitów,\n- EC (klucze oparte na krzywych eliptycznych, OID: 1.2.840.10045.2.1), krzywa NIST P-256 (secp256r1)\n\nZalecane jest stosowanie kluczy EC.\n\nDozwolone algorytmy podpisu:\n- RSA PKCS#1 v1.5,\n- RSA PSS,\n- ECDSA (format podpisu zgodny z RFC 3279)\n\nDozwolone funkcje skrótu użyte do podpisu CSR:\n- SHA1,\n- SHA256,\n- SHA384,\n- SHA512\n\n> Więcej informacji:\n> - [Wysłanie wniosku certyfikacyjnego](https://github.com/CIRFMF/ksef-api/blob/main/certyfikaty-KSeF.md#4-wys%C5%82anie-wniosku-certyfikacyjnego)\n\n**Headers:**\n\n`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).",
+        "description": "Przyjmuje wniosek certyfikacyjny i rozpoczyna jego przetwarzanie.\n\nDozwolone typy kluczy prywatnych:\n- RSA (OID: 1.2.840.113549.1.1.1), długość klucza równa 2048 bitów,\n- EC (klucze oparte na krzywych eliptycznych, OID: 1.2.840.10045.2.1), krzywa NIST P-256 (secp256r1)\n\nZalecane jest stosowanie kluczy EC.\n\nDozwolone algorytmy podpisu:\n- RSA PKCS#1 v1.5,\n- RSA PSS,\n- ECDSA (format podpisu zgodny z RFC 3279)\n\nDozwolone funkcje skrótu użyte do podpisu CSR:\n- SHA1,\n- SHA256,\n- SHA384,\n- SHA512\n\n**Ograniczenie certyfikatu do kontekstu**\n\nCertyfikat można ograniczyć do jednego kontekstu, przekazując w CSR atrybut `organizationalUnitName` (`OU`, OID: `2.5.4.11`) w formacie `{prefiks}-{identyfikator}`. Ograniczenie jest opcjonalne – CSR bez atrybutu `OU` oznacza certyfikat bez ograniczenia kontekstu.\n\nDozwolone prefiksy i formaty identyfikatora:\n- `nip` – NIP, wyrażenie regularne `^[1-9]((\\d[1-9])|([1-9]\\d))\\d{7}$`, weryfikowana jest suma kontrolna NIP, np. `nip-5265877635`,\n- `internalid` – identyfikator wewnętrzny, wyrażenie regularne `^[1-9]((\\d[1-9])|([1-9]\\d))\\d{7}-\\d{5}$`, weryfikowana jest suma kontrolna NIP oraz suma kontrolna identyfikatora wewnętrznego, np. `internalid-1251292101-11110`,\n- `peppolid` – identyfikator dostawcy usług Peppol, wyrażenie regularne `^P[A-Z]{2}[0-9]{6}$`, np. `peppolid-PPL123456`.\n\nZasady:\n- wielkość liter w prefiksie nie ma znaczenia (`nip-`, `NIP-` i `Nip-` są równoważne); w wydanym certyfikacie prefiks jest zawsze zapisywany małymi literami,\n- identyfikator musi dokładnie pasować do wyrażenia regularnego – niedozwolone są dodatkowe znaki, w tym spacje,\n- CSR może zawierać co najwyżej jeden atrybut `OU`,\n- CSR nie może zawierać wielowartościowych RDN (kilku atrybutów w jednym RDN),\n- ograniczenie można wskazać wyłącznie dla kontekstu, w którym wnioskodawca posiada uprawnienia; ograniczenie do identyfikatora wewnętrznego jest dostępne wyłącznie przy uwierzytelnieniu NIP-em podmiotu, do którego należy identyfikator,\n- przy uwierzytelnieniu certyfikatem KSeF ograniczonym do kontekstu `OU` musi wskazywać ten sam kontekst,\n- przy uwierzytelnieniu pieczęcią dostawcy usług Peppol `OU` jest wymagane i musi wskazywać identyfikator tego dostawcy; certyfikatu typu `Offline` nie można ograniczyć do kontekstu `peppolid`.\n\nInformacja o ograniczeniu jest zwracana w polu `contextIdentifier` w odpowiedzi `POST /certificates/query`.\n\n> Więcej informacji:\n> - [Wysłanie wniosku certyfikacyjnego](https://github.com/CIRFMF/ksef-api/blob/main/certyfikaty-KSeF.md#4-wys%C5%82anie-wniosku-certyfikacyjnego)\n\n**Headers:**\n\n`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).",
         "requestBody": {
           "description": "",
           "content": {
@@ -808,7 +830,7 @@
             }
           },
           "400": {
-            "description": "| ExceptionCode       | ExceptionDescription                                                                           | Details |\n|---------------------|------------------------------------------------------------------------------------------------|---------|\n| 21001               | Nieczytelna treść.                                                           | {szczegółowy opis błędu}  |\n| 25002               | Brak możliwości złożenia wniosku certyfikacyjnego dla wykorzystanego sposobu uwierzytelnienia. |         |\n| 25003               | Dane w CSR nie zgadzają się z danymi w użytym wektorze uwierzytelniającym.                     |         |\n| 25004               | Niepoprawny format CSR lub niepoprawny podpis CSR.                                             |         |\n| 25006               | Osiągnięto limit możliwych do złożenia wniosków certyfikacyjnych.                              |         |\n| 25007               | Osiągnięto limit dopuszczalnej liczby posiadanych certyfikatów.                                |         |\n| 25010               | Nieprawidłowy typ lub długość klucza.                                                          |         |\n| 25011               | Nieprawidłowy algorytm podpisu CSR.                                                            |         |\n| 21405 | Błąd walidacji danych wejściowych. | {treść błędu z walidatora} |",
+            "description": "| ExceptionCode       | ExceptionDescription                                                                                 | Details |\n|---------------------|------------------------------------------------------------------------------------------------------|---------|\n| 21001               | Nieczytelna treść.                                                           | {szczegółowy opis błędu}  |\n| 25002               | Brak możliwości złożenia wniosku certyfikacyjnego dla wykorzystanego sposobu uwierzytelnienia.       |         |\n| 25003               | Dane w CSR nie zgadzają się z danymi w użytym wektorze uwierzytelniającym.                           |         |\n| 25004               | Niepoprawny format CSR lub niepoprawny podpis CSR.                                                   | Również CSR zawierający wielowartościowy RDN. |\n| 25006               | Osiągnięto limit możliwych do złożenia wniosków certyfikacyjnych.                                    |         |\n| 25007               | Osiągnięto limit dopuszczalnej liczby posiadanych certyfikatów.                                      |         |\n| 25010               | Nieprawidłowy typ lub długość klucza.                                                                |         |\n| 25011               | Nieprawidłowy algorytm podpisu CSR.                                                                  |         |\n| 25013               | Brak możliwości złożenia wniosku certyfikacyjnego dla nieuprawnionego kontekstu.                     |         |\n| 25014               | Brak możliwości wnioskowania o wskazany typ certyfikatu.                                             |         |\n| 25015               | Brak możliwości złożenia wniosku certyfikacyjnego dla podanego typu kontekstu.                       |         |\n| 25016               | Nieprawidłowy format identyfikatora kontekstu w CSR.                                                 | Nieznany prefiks, identyfikator niezgodny z formatem, niepoprawna suma kontrolna lub więcej niż jeden atrybut `OU`. |\n| 21405 | Błąd walidacji danych wejściowych. | {treść błędu z walidatora} |",
             "content": {
               "application/json": {
                 "schema": {
@@ -1340,7 +1362,11 @@
                       "validFrom": "2025-08-24T14:15:22+00:00",
                       "validTo": "2027-08-24T14:15:22+00:00",
                       "lastUseDate": "2025-08-25T14:15:22+00:00",
-                      "requestDate": "2025-08-24T14:15:22+00:00"
+                      "requestDate": "2025-08-24T14:15:22+00:00",
+                      "contextIdentifier": {
+                        "type": "Nip",
+                        "value": "1234445678"
+                    }
                     }
                   ],
                   "hasMore": false
@@ -13326,6 +13352,36 @@
         "type": "string",
         "description": "| Wartość | Opis |\n| --- | --- |\n| Nip | 10 cyfrowy numer NIP |\n| VatUe | Identyfikator VAT UE podmiotu unijnego |\n| Other | Inny identyfikator |\n| None | Brak identyfikatora nabywcy |\n"
       },
+      "CertificateContextIdentifier": {
+        "required": [
+          "type",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CertificateContextIdentifierType"
+              }
+            ],
+            "description": "Typ identyfikatora."
+          },
+          "value": {
+            "type": "string",
+            "description": "Wartość identyfikatora."
+          }
+        },
+        "description": "Identyfikator kontekstu certyfikatu.\n| Type | Value |\n| --- | --- |\n| Nip | 10 cyfrowy numer NIP |\n| InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |\n| PeppolId | Identyfikator dostawcy usług Peppol |"
+      },
+      "CertificateContextIdentifierType": {
+        "enum": [
+          "Nip",
+          "InternalId",
+          "PeppolId"
+        ],
+        "type": "string"
+      },
       "CertificateEffectiveSubjectLimits": {
         "type": "object",
         "properties": {
@@ -13378,6 +13434,11 @@
           "organizationIdentifier": {
             "type": "string",
             "description": "Identyfikator organizacji.",
+            "nullable": true
+          },
+          "organizationalUnitName": {
+            "type": "string",
+            "description": "Identyfikator kontekstu.",
             "nullable": true
           }
         }
@@ -13549,7 +13610,20 @@
             "type": "string",
             "description": "Data złożenia wniosku certyfikacyjnego.",
             "format": "date-time"
+          },
+          "contextIdentifier": {
+            "required": [
+              "type",
+              "value"
+            ],
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CertificateContextIdentifier"
           }
+            ],
+            "description": "Identyfikator kontekstu.",
+            "nullable": true
+        }
         }
       },
       "CertificateListItemStatus": {
@@ -18914,7 +18988,21 @@
             "description": "Filtruje certyfikaty, które wygasają po podanej dacie.",
             "format": "date-time",
             "nullable": true
+          },
+          "contextIdentifierType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CertificateContextIdentifierType"
           }
+            ],
+            "description": "Typ identyfikatora kontekstu. Wymagany łącznie z `contextIdentifierValue`.",
+            "nullable": true
+          },
+          "contextIdentifierValue": {
+            "type": "string",
+            "description": "Wartość identyfikatora kontekstu. Wymagana łącznie z `contextIdentifierType`. Wyszukiwanie jest częściowe, czyli zwracane są certyfikaty, których identyfikator kontekstu zaczyna się od podanego ciągu znaków.",
+            "nullable": true
+        }
         }
       },
       "QueryCertificatesResponse": {

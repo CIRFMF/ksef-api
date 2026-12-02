@@ -1,5 +1,15 @@
 ## Zmiany w API 2.0
 
+- **Certyfikaty KSeF**
+  - **Złożenie wniosku o wydanie certyfikatu (POST `/certificates/enrollments`)**   
+    Dodano możliwość ograniczenia użycia certyfikatu do jednego kontekstu (`Nip`, `InternalId` lub `PeppolId`). Dodano kody błędów:
+      - `25013` – Brak możliwości złożenia wniosku certyfikacyjnego dla nieuprawnionego kontekstu.
+      - `25014` – Brak możliwości wnioskowania o wskazany typ certyfikatu.
+      - `25015` – Brak możliwości złożenia wniosku certyfikacyjnego dla podanego typu kontekstu.
+      - `25016` – Nieprawidłowy format identyfikatora kontekstu w CSR.
+  - **Pobranie listy metadanych certyfikatów (POST `/certificates/query`)**: dodano filtrowanie według kontekstu oraz informację o ograniczeniu użycia certyfikatu w metadanych odpowiedzi.
+  - **Pobranie danych do wniosku certyfikacyjnego (GET `/certificates/enrollments/data`)**: dodano kod błędu `25012` ("Brak możliwości pobrania danych do CSR dla nieuprawnionego kontekstu").
+
 ### Wersja 2.10.1
 
 | Środowisko | Data wdrożenia | Dostępność endpointów tokenów `rev2` |
