@@ -35,7 +35,8 @@ Ze względu na obowiązujące rozporządzenie możliwość ograniczenia użycia 
   Dodano operację pobrania danych o limicie tokenów (GET `/tokens/limits`), zwracającą limit w bieżącym kontekście oraz liczbę tokenów, które można jeszcze wygenerować.
 
 - **OpenAPI**   
-  Aktualizacja przykładów.
+  - Dodano wzorzec (pattern) określający format właściwości token w odpowiedzi POST `/tokens/rev2`.
+  - Aktualizacja przykładów.
 
 ### Wersja 2.10.1
 
