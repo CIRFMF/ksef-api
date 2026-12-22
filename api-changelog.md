@@ -1,6 +1,13 @@
 ## Zmiany w API 2.0
 
 ### Wersja 2.11.1
+
+| Środowisko | Data wdrożenia |
+| ---------- | -------------: |
+| **TEST**   |     22.12.2026 |
+| **DEMO**   |     22.12.2026 |
+| **PROD**   |     22.12.2026 |
+
 **Eksport paczki faktur (POST `/invoices/exports`)**  
   Poprawiono błąd występujący od 17 grudnia 2026 r., w wyniku którego wartość właściwości `issueDate` w pliku `_metadata.json` była ustalana na podstawie daty, według której wyszukiwano faktury (`dateType`), zamiast zawsze odpowiadać dacie wystawienia faktury (`P_1`).
 
